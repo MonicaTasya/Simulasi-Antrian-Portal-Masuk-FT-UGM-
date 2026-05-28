@@ -1,0 +1,170 @@
+[
+  {
+    "time_block": 0,
+    "arrival_mean": 8.1,
+    "arrival_std": 2.119,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 1,
+    "arrival_mean": 12.8,
+    "arrival_std": 3.5157,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 2,
+    "arrival_mean": 21.6,
+    "arrival_std": 4.9437,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 3,
+    "arrival_mean": 26.8,
+    "arrival_std": 6.2738,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 4,
+    "arrival_mean": 19.2,
+    "arrival_std": 10.3325,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 5,
+    "arrival_mean": 14.1,
+    "arrival_std": 4.134,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 6,
+    "arrival_mean": 12.5,
+    "arrival_std": 6.407,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 7,
+    "arrival_mean": 15.2,
+    "arrival_std": 7.2222,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 8,
+    "arrival_mean": 14.5,
+    "arrival_std": 6.9606,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 9,
+    "arrival_mean": 14.5,
+    "arrival_std": 4.8836,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 10,
+    "arrival_mean": 8.8,
+    "arrival_std": 3.4583,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 11,
+    "arrival_mean": 6.2,
+    "arrival_std": 1.7205,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 12,
+    "arrival_mean": 6.4,
+    "arrival_std": 3.2,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 13,
+    "arrival_mean": 5.0,
+    "arrival_std": 2.7203,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 14,
+    "arrival_mean": 4.5,
+    "arrival_std": 1.8574,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 15,
+    "arrival_mean": 4.6,
+    "arrival_std": 2.8705,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 16,
+    "arrival_mean": 3.8,
+    "arrival_std": 2.3152,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 17,
+    "arrival_mean": 6.8,
+    "arrival_std": 1.4697,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 18,
+    "arrival_mean": 6.4,
+    "arrival_std": 2.245,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 19,
+    "arrival_mean": 5.1,
+    "arrival_std": 2.5475,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 20,
+    "arrival_mean": 6.3,
+    "arrival_std": 2.0518,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 21,
+    "arrival_mean": 7.0,
+    "arrival_std": 1.7321,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 22,
+    "arrival_mean": 7.4,
+    "arrival_std": 3.5833,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 23,
+    "arrival_mean": 8.9,
+    "arrival_std": 2.5865,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 24,
+    "arrival_mean": 12.0,
+    "arrival_std": 2.3664,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 25,
+    "arrival_mean": 13.9,
+    "arrival_std": 4.9285,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 26,
+    "arrival_mean": 19.3,
+    "arrival_std": 6.2936,
+    "violation_probability": 0.15
+  },
+  {
+    "time_block": 27,
+    "arrival_mean": 30.375,
+    "arrival_std": 9.486,
+    "violation_probability": 0.15
+  }
+]
