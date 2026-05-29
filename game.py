@@ -111,34 +111,37 @@ def show_results():
     avg_time_spend = [np.mean(t) if t else 0 for t in VehicleState.total_time_spend]
     violators_data = VehicleState.total_violators_count
     
-    # Tentukan penanda sumbu X grafik (Interval Menit ke-10, 20, 30, dst)
-    x_labels = [f"M-{(i+1)*10}" for i in range(len(hasil_observation))]
+    x_indices = range(len(hasil_observation))
+    
+    # Tentukan penanda sumbu X grafik (Ditampilkan per 1 jam: 08:00, 09:00, dst supaya rapi)
+    tick_positions = [i for i in range(len(hasil_observation)) if (i * 10) % 60 == 0]
+    tick_labels = [f"{8 + (i * 10) // 60:02d}:00" for i in tick_positions]
     
     plt.figure(figsize=(16, 5))
     
     # Grafik Kiri: Deteksi Panjang Antrian Maksimal (Mencari letak Peak Hour)
     plt.subplot(1, 3, 1)
-    plt.bar(x_labels, max_queues, color='salmon', width=0.6)
-    plt.xlabel('Blok Waktu Pengamatan')
+    plt.bar(x_indices, max_queues, color='salmon', width=0.6)
+    plt.xlabel('Waktu Pengamatan')
     plt.ylabel('Jumlah Kendaraan (Unit)')
     plt.title('Panjang Antrian Maksimum\n(Identifikasi Peak Hour)')
-    plt.xticks(rotation=45)
+    plt.xticks(tick_positions, tick_labels, rotation=45)
     
     # Grafik Tengah: Rata-rata Lama Waktu Tunggu per blok waktu
     plt.subplot(1, 3, 2)
-    plt.plot(x_labels, avg_time_spend, color='skyblue', marker='o', linewidth=2)
-    plt.xlabel('Blok Waktu Pengamatan')
+    plt.plot(x_indices, avg_time_spend, color='skyblue', marker='o', linewidth=2)
+    plt.xlabel('Waktu Pengamatan')
     plt.ylabel('Waktu Tunggu (Detik)')
     plt.title('Rata-rata Lama Waktu\nTunggu Kendaraan')
-    plt.xticks(rotation=45)
+    plt.xticks(tick_positions, tick_labels, rotation=45)
     
     # Grafik Kanan: Frekuensi kemunculan kasus kendaraan menyerobot portal pintu
     plt.subplot(1, 3, 3)
-    plt.bar(x_labels, violators_data, color='crimson', width=0.6)
-    plt.xlabel('Blok Waktu Pengamatan')
+    plt.bar(x_indices, violators_data, color='crimson', width=0.6)
+    plt.xlabel('Waktu Pengamatan')
     plt.ylabel('Frekuensi Kasus Pelanggaran')
     plt.title('Total Kasus Penyerobotan\nPortal Masuk')
-    plt.xticks(rotation=45)
+    plt.xticks(tick_positions, tick_labels, rotation=45)
 
     plt.tight_layout()
     
