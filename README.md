@@ -34,7 +34,9 @@ Aplikasi simulasi berbasis agen (*Agent-Based Modeling*) dan *event-driven* meng
 ### 1. Prasyarat (Prerequisites)
 Pastikan Anda sudah menginstal Python dan pustaka yang dibutuhkan:
 ```bash
-pip install pygame numpy matplotlib
+pip install pygame numpy matplotlib pandas
+atau
+pip install -r requirements.txt
 
 ```
 ### 2. Persiapan Data
