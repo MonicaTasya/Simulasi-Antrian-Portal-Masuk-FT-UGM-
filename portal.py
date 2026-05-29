@@ -44,11 +44,13 @@ class Portal:
 
             base_y = LANE_YS[i] - 30
             
-            # Gambar Rumah Pos Jaga ditiap jalur
-            pygame.draw.rect(screen, color.GRAY, (self.x, base_y + 20, 20, 50))
+            # Gambar Rumah Pos Jaga ditiap jalur (P x L: diatur di blok bawah ini)
+            pygame.draw.rect(screen, color.GRAY, (self.x, base_y + 50, 10, 30))
             
             # Gambar Palang Gerbang ditiap jalur
             if self.is_open[i]:
-                pygame.draw.line(screen, color.COLOR_PORTAL_BAR, (self.x + 10, base_y + 20), (self.x + 10, base_y - 40), 6)
+                # Posisi palang saat tertutup (horizontal/miring) - (x1, y1), (x2, y2), ketebalan
+                pygame.draw.line(screen, color.COLOR_PORTAL_BAR, (self.x + 10, base_y + 50), (self.x - 45, base_y + 20), 6)
             else:
-                pygame.draw.line(screen, color.COLOR_PORTAL_BAR, (self.x + 10, base_y + 20), (self.x - 45, base_y + 40), 6)
+                # Posisi palang saat terbuka (tegak lurus) - (x1, y1), (x2, y2), ketebalan
+                pygame.draw.line(screen, color.COLOR_PORTAL_BAR, (self.x + 10, base_y + 50), (self.x + 10, base_y - 20), 6)

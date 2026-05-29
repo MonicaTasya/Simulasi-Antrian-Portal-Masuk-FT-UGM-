@@ -12,5 +12,5 @@ VEHICLE_SPEED = 4
 SAFE_DISTANCE = 15     
 VEHICLE_SIZE = (15, 10) 
 
-# Probabilitas penyerobot rata-rata dari data lapangan (5/32 = 0.156)
+# Probabilitas penyerobot rata-rata dari data lapangan 
 VIOLATION_PROBABILITY = 0.15

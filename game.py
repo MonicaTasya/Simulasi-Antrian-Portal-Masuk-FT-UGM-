@@ -44,7 +44,7 @@ def run():
         # Kondisi Berhenti: Jika data di JSON habis dan mobil di layar sudah kosong
         if current_block >= len(hasil_observation) and len(VehicleState.vehicles) == 0:
             print("Simulasi selesai. Menampilkan grafik hasil pengamatan...")
-            show_analytics()
+            show_results()
             break
             
         # Handle event keluar program
@@ -72,10 +72,10 @@ def run():
         # Gunakan fungsi bawaan utils.time_string agar jam tercetak format HH:MM:SS
         font = pygame.font.SysFont('Arial', 24)
         time_text = font.render(f"Waktu Pengamatan: {utils.time_string(ctime)}", True, color.WHITE)
-        block_text = font.render(f"Blok Data Ke: {current_block + 1}", True, color.YELLOW)
+        # block_text = font.render(f"Blok Data Ke: {current_block + 1}", True, color.YELLOW)
         
         screen.blit(time_text, (20, 20))
-        screen.blit(block_text, (20, 50))
+        # screen.blit(block_text, (20, 50))
         # --------------------------------------
         
         # Analisis antrean real-time
@@ -105,24 +105,24 @@ def draw_hud_dashboard(q_size, block_idx):
         text_p = font.render(f"Probabilitas Serobot: {p_serobot:.1f}%", True, color.COLOR_VIOLATOR)
         screen.blit(text_p, (25, 80))
 
-# def show_results():
-#     # Tarik statistik akhir dari siklus State Agen
-#     max_queues = portal.max_queue_size
-#     avg_time_spend = [np.mean(t) if t else 0 for t in VehicleState.total_time_spend]
-#     violators_data = VehicleState.total_violators_count
+def show_results():
+    # Tarik statistik akhir dari siklus State Agen
+    max_queues = portal.max_queue_size
+    avg_time_spend = [np.mean(t) if t else 0 for t in VehicleState.total_time_spend]
+    violators_data = VehicleState.total_violators_count
     
-#     # Tentukan penanda sumbu X grafik (Interval Menit ke-10, 20, 30, dst)
-#     x_labels = [f"M-{(i+1)*10}" for i in range(len(hasil_observation))]
+    # Tentukan penanda sumbu X grafik (Interval Menit ke-10, 20, 30, dst)
+    x_labels = [f"M-{(i+1)*10}" for i in range(len(hasil_observation))]
     
-#     plt.figure(figsize=(16, 5))
+    plt.figure(figsize=(16, 5))
     
-#     # Grafik Kiri: Deteksi Panjang Antrian Maksimal (Mencari letak Peak Hour)
-#     plt.subplot(1, 3, 1)
-#     plt.bar(x_labels, max_queues, color='salmon', width=0.6)
-#     plt.xlabel('Blok Waktu Pengamatan')
-#     plt.ylabel('Jumlah Kendaraan (Unit)')
-#     plt.title('Panjang Antrian Maksimum\n(Identifikasi Peak Hour)')
-#     plt.xticks(rotation=45)
+    # Grafik Kiri: Deteksi Panjang Antrian Maksimal (Mencari letak Peak Hour)
+    plt.subplot(1, 3, 1)
+    plt.bar(x_labels, max_queues, color='salmon', width=0.6)
+    plt.xlabel('Blok Waktu Pengamatan')
+    plt.ylabel('Jumlah Kendaraan (Unit)')
+    plt.title('Panjang Antrian Maksimum\n(Identifikasi Peak Hour)')
+    plt.xticks(rotation=45)
     
     # Grafik Tengah: Rata-rata Lama Waktu Tunggu per blok waktu
     plt.subplot(1, 3, 2)
