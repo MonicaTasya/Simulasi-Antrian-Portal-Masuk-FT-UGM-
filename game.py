@@ -52,6 +52,39 @@ def run():
             if event.type == pygame.QUIT:
                 exit_game()
                 
+            # --- LOGIKA KEYBOARD INPUT DI SINI ---
+            elif event.type == pygame.KEYDOWN:
+                # --- Logika Maintenance (Tombol 1, 2, 3) ---
+                if event.key == pygame.K_1:
+                    portal.is_maintenance[0] = not portal.is_maintenance[0]
+                    if portal.is_maintenance[0]: 
+                        portal.is_open[0] = False
+                        portal.is_emergency[0] = False # Matikan emergency jika maintenance dinyalakan
+                elif event.key == pygame.K_2:
+                    portal.is_maintenance[1] = not portal.is_maintenance[1]
+                    if portal.is_maintenance[1]: 
+                        portal.is_open[1] = False
+                        portal.is_emergency[1] = False
+                elif event.key == pygame.K_3:
+                    portal.is_maintenance[2] = not portal.is_maintenance[2]
+                    if portal.is_maintenance[2]: 
+                        portal.is_open[2] = False
+                        portal.is_emergency[2] = False
+
+                # --- LOGIKA EMERGENCY (Tombol 4, 5, 6) ---
+                elif event.key == pygame.K_4:
+                    portal.is_emergency[0] = not portal.is_emergency[0]
+                    if portal.is_emergency[0]:
+                        portal.is_maintenance[0] = False # Matikan maintenance jika emergency dinyalakan
+                elif event.key == pygame.K_5:
+                    portal.is_emergency[1] = not portal.is_emergency[1]
+                    if portal.is_emergency[1]:
+                        portal.is_maintenance[1] = False
+                elif event.key == pygame.K_6:
+                    portal.is_emergency[2] = not portal.is_emergency[2]
+                    if portal.is_emergency[2]:
+                        portal.is_maintenance[2] = False
+                
         # Gambar map jalan raya
         screen.fill(color.ROAD_DARK)
         map.create_road(screen)
@@ -68,15 +101,18 @@ def run():
         for veh in VehicleState.vehicles:
             veh.draw(screen)
             
-        # --- UPDATE BAGIAN TEXT JAM DI LAYAR ---
-        # Gunakan fungsi bawaan utils.time_string agar jam tercetak format HH:MM:SS
+       # --- UPDATE BAGIAN TEXT DI LAYAR ---
         font = pygame.font.SysFont('Arial', 24)
         time_text = font.render(f"Waktu Pengamatan: {utils.time_string(ctime)}", True, color.WHITE)
-        # block_text = font.render(f"Blok Data Ke: {current_block + 1}", True, color.YELLOW)
-        
         screen.blit(time_text, (20, 20))
-        # screen.blit(block_text, (20, 50))
-        # --------------------------------------
+
+        # --- UPDATE TEKS PETUNJUK INTERAKTIF ---
+        font_hint = pygame.font.SysFont('Arial', 14)
+        hint_maint = font_hint.render("Tekan [1], [2], [3] Paksa Tutup Portal", True, color.YELLOW)
+        hint_emer = font_hint.render("Tekan [4], [5], [6] Paksa Buka Portal", True, (0, 255, 255)) # Cyan
+        
+        screen.blit(hint_maint, (20, 50))
+        screen.blit(hint_emer, (20, 70))
         
         # Analisis antrean real-time
         portal.process_queue_analytics(VehicleState.vehicles, current_block)
