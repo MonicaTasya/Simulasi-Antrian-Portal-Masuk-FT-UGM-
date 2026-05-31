@@ -51,7 +51,15 @@ python main.py
 ```
 ---
 
+Kontrol Interaktif Real-Time
+Saat simulasi sedang berjalan di layar, Anda dapat menekan tombol keyboard berikut untuk melakukan pengujian sensitivitas sistem:
+
+[1], [2], [3] : Mengaktifkan/mematikan mode Gate Maintenance pada Jalur atas, tengah, atau bawah (Palang dipaksa menutup).
+
+[4], [5], [6] : Mengaktifkan/mematikan mode Free Flow pada Jalur atas, tengah, atau bawah (Palang dipaksa membuka terus).
+
+---
 ## Output Grafik Analisis
 Setelah data observasi habis dijalankan dan seluruh mobil telah keluar dari area simulasi, program akan menutup jendela utama secara otomatis dan menghasilkan berkas visualisasi riset di dalam folder `./results` 
 
-Penjelasan lebih lanjut bisa diakses di sini: Link Notion
+Penjelasan lebih lanjut bisa diakses di sini: [Simulation and Modeling Antrian Portal FT UGM](https://app.notion.com/p/Welcome-to-Simulation-and-Modeling-36fab10f3fae80e0a51be55036bc1e00?source=copy_link)
